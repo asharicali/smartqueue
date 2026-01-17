@@ -35,16 +35,17 @@ const StaffView: React.FC<StaffViewProps> = ({
   const handleSaveSettings = () => {
     setMaxQueueNumber(tempMax);
     setStationsCount(tempStations);
-    if (tempSync !== syncCode) {
+    if (tempSync !== syncCode && tempSync.length > 0) {
       onJoinCloudSession(tempSync);
     }
     setIsSettingsOpen(false);
   };
 
   const copyLink = (path: string) => {
-    const url = `${window.location.origin}${window.location.pathname}#/${path}`;
+    // Include syncCode in the URL if it exists
+    const url = `${window.location.origin}${window.location.pathname}#/${path}${syncCode ? '/' + syncCode : ''}`;
     navigator.clipboard.writeText(url);
-    alert(`Copied ${path} deployment link! Paste this in your other device browser.`);
+    alert(`Copied ${path} sync link! Open this on your other device for automatic syncing.`);
   };
 
   const stations = Array.from({ length: stationsCount }, (_, i) => i + 1);
@@ -149,6 +150,7 @@ const StaffView: React.FC<StaffViewProps> = ({
                     <Copy className="w-4 h-4 text-slate-300 group-hover:text-blue-400" />
                   </button>
                 </div>
+                {syncCode && <p className="mt-3 text-[9px] text-blue-500 font-bold uppercase tracking-widest text-center italic">Links above include your Room ID for auto-sync</p>}
               </section>
             </div>
 

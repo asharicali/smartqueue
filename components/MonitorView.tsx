@@ -38,7 +38,8 @@ const MonitorView: React.FC<MonitorViewProps> = ({ tickets, stationsCount }) => 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (files) {
-      const newTracks: VideoTrack[] = Array.from(files).map(file => ({
+      // Fix: Explicitly type 'file' as File to resolve 'unknown' type errors during mapping
+      const newTracks: VideoTrack[] = Array.from(files).map((file: File) => ({
         id: Math.random().toString(36).substr(2, 9),
         name: file.name,
         url: URL.createObjectURL(file)
