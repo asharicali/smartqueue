@@ -1,0 +1,7 @@
+{
+  "name": "SmartQueue Pro",
+  "description": "A comprehensive queuing system with tablet-based ticket generation, a live monitor display for up to 20 people, and high-quality AI-powered voice announcements for calling the next customer.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
